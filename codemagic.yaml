@@ -2,9 +2,9 @@ workflows:
   portal-and-android:
     name: Crater Drop — Portal ZIP & Android APK
     max_build_duration: 30
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     environment:
-      node: 20.18.0
+      node: v20
       java: 17
       # To bake live AdMob IDs into your APK, create a secret group named "admob"
       # in Codemagic (with ADMOB_APP_ID and VITE_ADMOB_REWARDED_ID) and uncomment:
