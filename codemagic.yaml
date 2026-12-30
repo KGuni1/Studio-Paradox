@@ -1,0 +1,59 @@
+workflows:
+  portal-and-android:
+    name: Crater Drop — Portal ZIP & Android APK
+    max_build_duration: 30
+    instance_type: linux_x2
+    environment:
+      node: 20.18.0
+      java: 17
+      # To bake live AdMob IDs into your APK, create a secret group named "admob"
+      # in Codemagic (with ADMOB_APP_ID and VITE_ADMOB_REWARDED_ID) and uncomment:
+      # groups:
+      #   - admob
+      vars:
+        VITE_PORTAL_BUILD: "true"
+    scripts:
+      - name: Install dependencies
+        script: npm install --no-audit --no-fund
+
+      - name: Build Portal ZIP (CrazyGames / Poki / itch.io)
+        script: |
+          rm -rf dist crater-drop-portal.zip
+          npm run build:portal
+          (cd dist && zip -r ../crater-drop-portal.zip .)
+
+      - name: Install Capacitor & AdMob plugin
+        script: npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/admob@6
+
+      - name: Generate Android project & sync web assets
+        script: |
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+
+      - name: Configure AdMob App ID in AndroidManifest.xml
+        script: |
+          node -e '
+            const fs = require("fs");
+            const manifestPath = "android/app/src/main/AndroidManifest.xml";
+            const rawId = (process.env.ADMOB_APP_ID || "").trim();
+            const isValid = /^ca-app-pub-\d{10,20}~\d{6,20}$/.test(rawId);
+            const appId = isValid ? rawId : "ca-app-pub-3940256099942544~3347511713";
+            let xml = fs.readFileSync(manifestPath, "utf8");
+            if (!xml.includes("com.google.android.gms.ads.APPLICATION_ID")) {
+              const meta = `        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${appId}" />\n    </application>`;
+              xml = xml.replace("</application>", meta);
+              fs.writeFileSync(manifestPath, xml, "utf8");
+            }
+            console.log("Configured AdMob App ID (live:", isValid, ")");
+          '
+
+      - name: Build Android APK
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../crater-drop-android.apk
+    artifacts:
+      - crater-drop-portal.zip
+      - crater-drop-android.apk
