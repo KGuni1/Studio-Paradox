@@ -4,7 +4,7 @@ workflows:
     max_build_duration: 30
     instance_type: mac_mini_m2
     environment:
-      node: v20
+      node: 22
       java: 17
       # To bake live AdMob IDs into your APK, create a secret group named "admob"
       # in Codemagic (with ADMOB_APP_ID and VITE_ADMOB_REWARDED_ID) and uncomment:
@@ -14,7 +14,7 @@ workflows:
         VITE_PORTAL_BUILD: "true"
     scripts:
       - name: Install dependencies
-        script: npm install --no-audit --no-fund
+        script: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build Portal ZIP (CrazyGames / Poki / itch.io)
         script: |
@@ -23,7 +23,7 @@ workflows:
           (cd dist && zip -r ../crater-drop-portal.zip .)
 
       - name: Install Capacitor & AdMob plugin
-        script: npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/admob@6
+        script: npm install --legacy-peer-deps --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/admob@6
 
       - name: Generate Android project & sync web assets
         script: |
@@ -33,7 +33,7 @@ workflows:
 
       - name: Configure AdMob App ID in AndroidManifest.xml
         script: |
-          node -e '
+          node --input-type=commonjs -e '
             const fs = require("fs");
             const manifestPath = "android/app/src/main/AndroidManifest.xml";
             const rawId = (process.env.ADMOB_APP_ID || "").trim();
@@ -50,6 +50,10 @@ workflows:
 
       - name: Build Android APK
         script: |
+          SDK_PATH="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          if [ -n "$SDK_PATH" ]; then
+            echo "sdk.dir=$SDK_PATH" > android/local.properties
+          fi
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
