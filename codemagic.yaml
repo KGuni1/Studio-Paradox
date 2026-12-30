@@ -6,10 +6,8 @@ workflows:
     environment:
       node: 22
       java: 17
-      # To bake live AdMob IDs into your APK, create a secret group named "admob"
-      # in Codemagic (with ADMOB_APP_ID and VITE_ADMOB_REWARDED_ID) and uncomment:
-      # groups:
-      #   - admob
+      groups:
+        - admob
       vars:
         VITE_PORTAL_BUILD: "true"
     scripts:
