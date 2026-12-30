@@ -1,0 +1,15 @@
+{
+  "appId": "com.craterdrop.game",
+  "appName": "Crater Drop",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#101D30",
+    "allowMixedContent": false,
+    "captureInput": true
+  },
+  "ios": {
+    "backgroundColor": "#101D30",
+    "contentInset": "never"
+  }
+}
