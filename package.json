@@ -7,6 +7,8 @@
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "build:portal": "VITE_PORTAL_BUILD=true vite build --base=./",
+    "build:crazygames": "VITE_PORTAL_BUILD=true VITE_PORTAL_TARGET=crazygames vite build --base=./",
+    "build:poki": "VITE_PORTAL_BUILD=true VITE_PORTAL_TARGET=poki vite build --base=./",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"

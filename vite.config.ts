@@ -6,11 +6,38 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
-  const isPortalBuild = process.env.VITE_PORTAL_BUILD === 'true';
+  const portalTarget = (process.env.VITE_PORTAL_TARGET || '').toLowerCase();
+  const isPortalBuild =
+    process.env.VITE_PORTAL_BUILD === 'true' ||
+    portalTarget === 'crazygames' ||
+    portalTarget === 'poki';
+  const portalSdkSrc =
+    portalTarget === 'crazygames'
+      ? 'https://sdk.crazygames.com/crazygames-sdk-v3.js'
+      : portalTarget === 'poki'
+        ? 'https://game-cdn.poki.com/scripts/v2/poki-sdk.js'
+        : '';
+
   return {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'inject-portal-sdk',
+        transformIndexHtml(html: string) {
+          if (!portalSdkSrc) return html;
+          return {
+            html,
+            tags: [
+              {
+                tag: 'script',
+                attrs: {src: portalSdkSrc},
+                injectTo: 'head-prepend',
+              },
+            ],
+          };
+        },
+      },
       VitePWA({
         disable: isPortalBuild,
         registerType: 'autoUpdate',

@@ -14,9 +14,15 @@ workflows:
       - name: Install dependencies
         script: npm install --legacy-peer-deps --no-audit --no-fund
 
-      - name: Build Portal ZIP (CrazyGames / Poki / itch.io)
+      - name: Build Portal ZIPs (itch.io, CrazyGames SDK v3, Poki SDK)
         script: |
-          rm -rf dist crater-drop-portal.zip
+          rm -rf dist crater-drop-crazygames.zip crater-drop-poki.zip crater-drop-portal.zip
+          npm run build:crazygames
+          (cd dist && zip -r ../crater-drop-crazygames.zip .)
+          rm -rf dist
+          npm run build:poki
+          (cd dist && zip -r ../crater-drop-poki.zip .)
+          rm -rf dist
           npm run build:portal
           (cd dist && zip -r ../crater-drop-portal.zip .)
 
@@ -57,5 +63,7 @@ workflows:
           ./gradlew assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk ../crater-drop-android.apk
     artifacts:
+      - crater-drop-crazygames.zip
+      - crater-drop-poki.zip
       - crater-drop-portal.zip
       - crater-drop-android.apk

@@ -9,7 +9,7 @@ export function PWAInstallButton({ onModalToggle }: PWAInstallButtonProps) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
 
-  if (isInstalled) {
+  if (isInstalled || import.meta.env.VITE_PORTAL_BUILD === 'true') {
     return null;
   }
 

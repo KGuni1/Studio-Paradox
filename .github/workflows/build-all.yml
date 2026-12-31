@@ -53,6 +53,32 @@ jobs:
           path: crater-drop-portal.zip
           retention-days: 30
 
+      - name: Build CrazyGames SDK v3 bundle
+        run: |
+          rm -rf dist
+          npm run build:crazygames
+          (cd dist && zip -r ../crater-drop-crazygames.zip .)
+
+      - name: Upload CrazyGames ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: crater-drop-crazygames-zip
+          path: crater-drop-crazygames.zip
+          retention-days: 30
+
+      - name: Build Poki SDK bundle
+        run: |
+          rm -rf dist
+          npm run build:poki
+          (cd dist && zip -r ../crater-drop-poki.zip .)
+
+      - name: Upload Poki ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: crater-drop-poki-zip
+          path: crater-drop-poki.zip
+          retention-days: 30
+
   build-android-apk:
     name: Build Android APK (Capacitor + AdMob)
     runs-on: ubuntu-latest
