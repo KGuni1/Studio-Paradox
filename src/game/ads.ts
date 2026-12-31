@@ -101,8 +101,12 @@ export function sanitizeAdMobUnitId(raw: string | undefined): string {
 }
 
 export function detectAdProvider(host: PortalHostWindow): AdProvider {
-  if (host.CrazyGames?.SDK?.ad?.requestAd) return 'crazygames';
-  if (host.PokiSDK?.rewardedBreak) return 'poki';
+  if (host.CrazyGames?.SDK && (typeof host.CrazyGames.SDK.init === 'function' || typeof host.CrazyGames.SDK.ad?.requestAd === 'function')) {
+    return 'crazygames';
+  }
+  if (host.PokiSDK && (typeof host.PokiSDK.init === 'function' || typeof host.PokiSDK.rewardedBreak === 'function')) {
+    return 'poki';
+  }
   if (typeof host.adBreak === 'function') return 'h5ads';
   if (host.Capacitor?.Plugins?.AdMob?.showRewardVideoAd) return 'admob';
   return 'preview';

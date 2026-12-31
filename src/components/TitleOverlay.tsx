@@ -54,7 +54,7 @@ export function TitleOverlay({
   const canStepNext = curPos >= 0 && curPos < unlockedIndices.length - 1;
 
   return (
-    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-5 sm:p-8 lg:p-12">
+    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between gap-2 p-3 sm:p-5 lg:px-10 lg:py-5 overflow-hidden">
       {/* Subtle directional readability scrims on left & bottom margins so center/right city stays sunlit */}
       <div
         aria-hidden="true"
@@ -66,13 +66,13 @@ export function TitleOverlay({
       />
 
       {/* Top Bar: Quiet Gold Balance + Daily Bonus + Install & Mute */}
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 shrink-0">
         <div className="flex flex-wrap items-center gap-2 pointer-events-auto">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#101D30]/95 border border-[#F59E0B]/45 shadow-[0_6px_18px_rgba(8,15,28,0.48)]">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#101D30]/95 border border-[#F59E0B]/45 shadow-[0_6px_18px_rgba(8,15,28,0.48)]">
             <CoinIcon className="w-5 h-5" />
             <span
               data-testid="title-coins"
-              className="font-display font-bold text-lg tabular-nums text-[#FEF3C7]"
+              className="font-display font-bold text-base sm:text-lg tabular-nums text-[#FEF3C7]"
             >
               {Math.round(profile.coins)}
             </span>
@@ -93,7 +93,7 @@ export function TitleOverlay({
               type="button"
               data-testid="daily-claim"
               onClick={onClaimDaily}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0F766E] hover:bg-[#14B8A6] active:scale-95 border border-[#5EEAD4]/55 text-[#FFFDF7] font-display font-bold text-xs sm:text-sm shadow-[0_6px_18px_rgba(8,15,28,0.45)] transition-transform cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#14B8A6] active:scale-95 border border-[#5EEAD4]/55 text-[#FFFDF7] font-display font-bold text-xs sm:text-sm shadow-[0_6px_18px_rgba(8,15,28,0.45)] transition-transform cursor-pointer whitespace-nowrap"
             >
               <CoinIcon className="w-4 h-4" />
               <span>
@@ -112,7 +112,7 @@ export function TitleOverlay({
               onToggleMute();
             }}
             aria-label={profile.muted ? 'Unmute audio' : 'Mute audio'}
-            className="pointer-events-auto w-11 h-11 shrink-0 rounded-xl bg-[#101D30]/95 border border-white/15 flex items-center justify-center hover:bg-[#1B2D47] active:scale-95 transition-transform shadow-[0_6px_18px_rgba(8,15,28,0.45)] cursor-pointer"
+            className="pointer-events-auto w-10 h-10 shrink-0 rounded-xl bg-[#101D30]/95 border border-white/15 flex items-center justify-center hover:bg-[#1B2D47] active:scale-95 transition-transform shadow-[0_6px_18px_rgba(8,15,28,0.45)] cursor-pointer"
           >
             <SoundIcon muted={profile.muted} className="w-5 h-5" />
           </button>
@@ -121,16 +121,16 @@ export function TitleOverlay({
 
       {/* Asymmetric Left-Third Hero Title & Compact Stage Selector Card */}
       <div className="my-auto max-w-md pointer-events-auto">
-        <CraterDropLogo className="w-72 sm:w-80 h-auto -ml-2 drop-shadow-[0_10px_22px_rgba(9,16,28,0.55)]" />
+        <CraterDropLogo className="w-52 sm:w-64 lg:w-72 h-auto -ml-1.5 drop-shadow-[0_10px_22px_rgba(9,16,28,0.55)]" />
 
         {/* Scalable 21-Stage Biome Selector Card */}
         <div
-          className="mt-5 mb-5 rounded-2xl bg-[#101D30]/92 border border-white/18 p-3.5 shadow-[0_12px_28px_rgba(8,15,28,0.52)]"
+          className="mt-2.5 mb-3 sm:mt-4 sm:mb-4 rounded-2xl bg-[#101D30]/92 border border-white/18 p-3 shadow-[0_12px_28px_rgba(8,15,28,0.52)]"
           role="region"
           aria-label="Selected Stage"
         >
           {/* Card Header: Biome label + World Map Button */}
-          <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
             <div className="flex items-center gap-2 min-w-0">
               <span
                 className="w-2.5 h-2.5 rounded-full shrink-0"
@@ -155,7 +155,7 @@ export function TitleOverlay({
           </div>
 
           {/* Active Stage Switcher Row */}
-          <div className="flex items-center justify-between gap-2.5 pt-2.5">
+          <div className="flex items-center justify-between gap-2.5 pt-2">
             <button
               type="button"
               disabled={!canStepPrev}
@@ -211,7 +211,7 @@ export function TitleOverlay({
             </button>
           </div>
 
-          <p className="mt-2.5 text-xs font-semibold text-slate-200 text-center truncate">
+          <p className="mt-2 text-xs font-semibold text-slate-200 text-center truncate">
             {stage.quotas.map((q) => `${q.target} ${q.label}`).join(' · ')}
           </p>
         </div>
@@ -222,7 +222,7 @@ export function TitleOverlay({
             type="button"
             data-start="true"
             onClick={onStart}
-            className="px-9 py-4 rounded-2xl bg-[#F59E0B] hover:bg-[#FBBF24] active:translate-y-0.5 text-[#0B1524] font-display font-extrabold text-xl tracking-wide shadow-[0_6px_0_#B45309,0_12px_28px_rgba(8,15,28,0.5)] transition-transform cursor-pointer whitespace-nowrap"
+            className="px-8 py-3 sm:py-3.5 rounded-2xl bg-[#F59E0B] hover:bg-[#FBBF24] active:translate-y-0.5 text-[#0B1524] font-display font-extrabold text-lg sm:text-xl tracking-wide shadow-[0_5px_0_#B45309,0_12px_28px_rgba(8,15,28,0.5)] transition-transform cursor-pointer whitespace-nowrap"
           >
             PLAY
           </button>
@@ -230,7 +230,7 @@ export function TitleOverlay({
           <button
             type="button"
             onClick={onOpenUpgrades}
-            className="relative px-5 py-4 rounded-2xl bg-[#101D30]/95 hover:bg-[#192C48] active:translate-y-0.5 text-[#FFFDF7] border border-white/25 font-display font-bold text-base shadow-[0_4px_0_#070D17,0_10px_22px_rgba(8,15,28,0.45)] transition-transform cursor-pointer whitespace-nowrap inline-flex items-center gap-2"
+            className="relative px-5 py-3 sm:py-3.5 rounded-2xl bg-[#101D30]/95 hover:bg-[#192C48] active:translate-y-0.5 text-[#FFFDF7] border border-white/25 font-display font-bold text-sm sm:text-base shadow-[0_4px_0_#070D17,0_10px_22px_rgba(8,15,28,0.45)] transition-transform cursor-pointer whitespace-nowrap inline-flex items-center gap-2"
           >
             <span>Workshop</span>
             {readyQuests > 0 && (
@@ -246,7 +246,7 @@ export function TitleOverlay({
       </div>
 
       {/* Bottom Safe Margin: Flat Single-Line Control Hint */}
-      <div className="text-xs sm:text-sm font-semibold text-[#FFFDF7] hud-text-shadow tracking-wide">
+      <div className="shrink-0 text-xs sm:text-sm font-semibold text-[#FFFDF7] hud-text-shadow tracking-wide">
         Drag or WASD to Steer · 1–3 Boosters · P Pause
       </div>
     </div>
